@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="siteTitle">PrognósticosPro - Dados Reais 2025</title>
+    <meta name="description" content="Prognósticos de futebol com IA baseados em dados reais de 2025">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2 data-i18n="menu">Menu</h2>
+            <button class="close-sidebar" onclick="toggleSidebar()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="sidebar-section">
+            <h3 data-i18n="selectSport">Desporto</h3>
+            <div class="sport-buttons" id="sportButtons">
+                <button class="sport-btn active" data-sport="football" onclick="filterBySport('football')">
+                    <i class="fas fa-futbol"></i> <span data-i18n="football">Futebol</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3 data-i18n="bettingHouses">Casas de Apostas</h3>
+            <button class="sidebar-btn" onclick="showBettingHouses()">
+                <i class="fas fa-trophy"></i> <span>Bantubet</span>
+            </button>
+        </div>
+
+        <div class="sidebar-section">
+            <button class="sidebar-btn" onclick="showDownloadApp()">
+                <i class="fab fa-google-drive"></i> <span data-i18n="downloadApp">Baixar Aplicativo</span>
+            </button>
+            <button class="sidebar-btn" onclick="showAboutSection()">
+                <i class="fas fa-info-circle"></i> <span data-i18n="about">Sobre</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <header>
+        <nav class="navbar">
+            <div class="container nav-container">
+                <button class="hamburger-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <div class="logo">
+                    <i class="fas fa-futbol"></i>
+                    <span data-i18n="siteTitle">PrognósticosPro</span>
+                </div>
+
+                <div class="language-selector">
+                    <div class="language-dropdown">
+                        <button class="lang-btn-main" onclick="toggleLanguageMenu()">
+                            <span class="flag-current">🇵🇹</span>
+                            <span class="lang-text">PT</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="lang-dropdown-menu" id="langDropdown">
+                            <button class="lang-option active" data-lang="pt" onclick="setLanguage('pt')">
+                                🇵🇹 <span>Português</span>
+                            </button>
+                            <button class="lang-option" data-lang="en" onclick="setLanguage('en')">
+                                🇬🇧 <span>English</span>
+                            </button>
+                            <button class="lang-option" data-lang="fr" onclick="setLanguage('fr')">
+                                🇫🇷 <span>Français</span>
+                            </button>
+                            <button class="lang-option" data-lang="es" onclick="setLanguage('es')">
+                                🇪🇸 <span>Español</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero-banner">
+        <div class="container">
+            <h1>⚽ <span data-i18n="heroTitle">Prognósticos de Futebol com IA</span></h1>
+            <p data-i18n="heroSubtitle">Análises precisas e palpites certeiros baseados em dados reais de 2025</p>
+            <a href="https://bantubet.co.ao/affiliates/?btag=CR7_l358996" target="_blank" class="cta-button animated-btn">
+                <i class="fas fa-gift pulse-icon"></i> 
+                <span data-i18n="bonusButton">Ganhe Bônus de 50.000 Kz - Apostar Agora</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="date-filter">
+        <div class="container">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="hoje">
+                    <i class="fas fa-calendar-day"></i> <span data-i18n="today">Hoje</span>
+                </button>
+                <button class="filter-tab" data-filter="amanha">
+                    <i class="fas fa-calendar-plus"></i> <span data-i18n="tomorrow">Amanhã</span>
+                </button>
+                <button class="filter-tab" data-filter="proximo">
+                    <i class="fas fa-calendar-week"></i> <span data-i18n="next3Days">Próximos 3 Dias</span>
+                </button>
+                <button class="filter-tab" data-filter="passado">
+                    <i class="fas fa-history"></i> <span data-i18n="pastResults">Resultados Anteriores</span>
+                </button>
+                <div class="date-picker">
+                    <input type="date" id="custom-date" class="custom-date-input">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container main-content">
+        <section class="highlights-section" id="hoje">
+            <h2 class="section-title">
+                <i class="fas fa-star"></i> ⚽ <span data-i18n="highlightsTitle">Destaques de Futebol Hoje</span>
+            </h2>
+            <div id="highlights-container" class="predictions-grid"></div>
+        </section>
+
+        <section class="download-app-section-highlight">
+            <div class="container">
+                <div class="download-app-card-mega">
+                    <div class="app-hero-banner">
+                        <div class="app-badge-floating">NOVO</div>
+                        <h2 class="app-title-mega">
+                            <i class="fab fa-android"></i>
+                            Baixe Agora o Aplicativo BANTUBET
+                        </h2>
+                        <p class="app-subtitle-mega">Apostas rápidas e seguras direto no seu smartphone</p>
+                    </div>
+                    
+                    <div class="download-app-header">
+                        <div class="bantubet-logo-large">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100'%3E%3Cdefs%3E%3ClinearGradient id='logoGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23FF6B00'/%3E%3Cstop offset='100%25' style='stop-color:%23FF8C00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23logoGrad)' width='300' height='100' rx='15'/%3E%3Ctext x='150' y='60' font-family='Arial, sans-serif' font-size='38' font-weight='bold' fill='white' text-anchor='middle'%3EBANTUBET%3C/text%3E%3C/svg%3E" alt="Logotipo Bantubet">
+                        </div>
+                        <div class="app-info-enhanced">
+                            <div class="platform-badge">
+                                <i class="fab fa-android"></i>
+                                <span>Android APK</span>
+                            </div>
+                            <p class="download-instruction">Disponível via Google Drive - Download Grátis</p>
+                        </div>
+                    </div>
+                    
+                    <div class="download-features-grid-enhanced">
+                        <div class="feature-box-mega">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h4>Interface Otimizada</h4>
+                            <p>Design moderno e intuitivo</p>
+                        </div>
+                        <div class="feature-box-mega">
+                            <div class="feature-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h4>Apostas Instantâneas</h4>
+                            <p>Aposte em segundos</p>
+                        </div>
+                        <div class="feature-box-mega">
+                            <div class="feature-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <h4>Notificações Live</h4>
+                            <p>Atualizações em tempo real</p>
+                        </div>
+                        <div class="feature-box-mega">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4>100% Seguro</h4>
+                            <p>Suas apostas protegidas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="download-action-section">
+                        <a href="https://drive.google.com/file/d/1lxkkYzXUHlDDbpGdrRwzhtSfOaEG5FXU/view?usp=drivesdk" target="_blank" class="download-app-btn-mega">
+                            <div class="btn-content">
+                                <i class="fab fa-google-drive drive-icon-pulse"></i>
+                                <div class="btn-text">
+                                    <span class="btn-main">BAIXAR VIA GOOGLE DRIVE</span>
+                                    <span class="btn-sub">Grátis • Android APK • Download Direto</span>
+                                </div>
+                                <i class="fas fa-download download-icon-bounce"></i>
+                            </div>
+                        </a>
+                        <p class="download-hint">
+                            <i class="fas fa-info-circle"></i>
+                            Clique no botão acima para fazer download direto do aplicativo
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="promo-banner">
+            <div class="container">
+                <div class="promo-card">
+                    <div class="promo-left">
+                        <div class="promo-logo">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23FF6B00'/%3E%3Cstop offset='100%25' style='stop-color:%23FF8C00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23bg)' width='240' height='80' rx='8'/%3E%3Ctext x='120' y='48' font-family='Arial, sans-serif' font-size='32' font-weight='bold' fill='white' text-anchor='middle'%3EBANTUBET%3C/text%3E%3C/svg%3E" alt="Bantubet">
+                        </div>
+                        <div class="promo-content">
+                            <h3 data-i18n="bantuTitle">Ganhe Agora com a Bantubet!</h3>
+                            <p data-i18n="bantuDesc">A casa de apostas oficial do PrognósticosPro</p>
+                            <div class="promo-benefits">
+                                <span><i class="fas fa-check-circle"></i> <span data-i18n="compOdds">Odds competitivas</span></span>
+                                <span><i class="fas fa-check-circle"></i> <span data-i18n="fastWithdrawal">Saque rápido</span></span>
+                                <span><i class="fas fa-check-circle"></i> <span data-i18n="support247">Suporte 24/7</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="promo-right">
+                        <div class="bonus-badge pulse-badge">
+                            <div class="bonus-amount">50.000 Kz</div>
+                            <div class="bonus-label" data-i18n="welcomeBonus">BÔNUS DE BOAS-VINDAS</div>
+                        </div>
+                        <a href="https://bantubet.co.ao/affiliates/?btag=CR7_l358996" target="_blank" class="promo-cta">
+                            <i class="fas fa-rocket"></i> <span data-i18n="registerNow">Cadastrar Agora</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="main-leagues-section" id="principais-ligas">
+            <h2 class="section-title">
+                <i class="fas fa-crown"></i> ⚽ <span data-i18n="mainLeaguesTitle">Principais Ligas de Futebol</span>
+            </h2>
+            <div id="leagues-container" class="predictions-grid"></div>
+        </section>
+
+        <section class="all-predictions-section">
+            <h2 class="section-title">
+                <i class="fas fa-list"></i> ⚽ <span data-i18n="allPredictionsTitle">Todos os Prognósticos de Futebol</span>
+            </h2>
+            <div id="all-predictions-container" class="predictions-grid"></div>
+        </section>
+    </main>
+
+    <div class="modal" id="downloadAppModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('downloadAppModal')">&times;</span>
+            <h2><i class="fab fa-google-drive"></i> <span data-i18n="downloadApp">Baixar Aplicativo Bantubet</span></h2>
+            
+            <div class="download-modal-content">
+                <div class="download-icon-large">
+                    <i class="fab fa-android"></i>
+                </div>
+                <h3>Aplicativo Bantubet para Android</h3>
+                <p data-i18n="downloadAppDesc">Baixe agora o aplicativo oficial da Bantubet via Google Drive</p>
+                
+                <div class="download-features">
+                    <div class="feature-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <p>Interface otimizada para mobile</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-bolt"></i>
+                        <p>Apostas rápidas e seguras</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-bell"></i>
+                        <p>Notificações em tempo real</p>
+                    </div>
+                </div>
+                
+                <a href="https://drive.google.com/file/d/1lxkkYzXUHlDDbpGdrRwzhtSfOaEG5FXU/view?usp=drivesdk" target="_blank" class="modal-download-btn">
+                    <i class="fab fa-google-drive"></i> Baixar via Google Drive
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="bettingModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('bettingModal')">&times;</span>
+            <h2><i class="fas fa-trophy"></i> Bantubet - Casa de Apostas Oficial</h2>
+            
+            <div class="betting-house-card">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100'%3E%3Cdefs%3E%3ClinearGradient id='bg2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23FF6B00'/%3E%3Cstop offset='100%25' style='stop-color:%23FF8C00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23bg2)' width='300' height='100' rx='10'/%3E%3Ctext x='150' y='60' font-family='Arial, sans-serif' font-size='40' font-weight='bold' fill='white' text-anchor='middle'%3EBANTUBET%3C/text%3E%3C/svg%3E" alt="Bantubet" class="betting-logo">
+                
+                <div class="promo-code-section">
+                    <h3><i class="fas fa-gift"></i> Código Promocional</h3>
+                    <div class="promo-code">CR7</div>
+                    <p>Use o código <strong>CR7</strong> no momento do cadastro para receber 50.000 Kz de bônus!</p>
+                </div>
+
+                <div class="advantages-section">
+                    <h3><i class="fas fa-star"></i> Vantagens da Bantubet</h3>
+                    <ul class="advantages-list">
+                        <li><i class="fas fa-check"></i> Odds mais competitivas do mercado</li>
+                        <li><i class="fas fa-check"></i> Saque rápido e seguro</li>
+                        <li><i class="fas fa-check"></i> Suporte 24/7 em Português</li>
+                        <li><i class="fas fa-check"></i> Bônus de boas-vindas de 50.000 Kz</li>
+                        <li><i class="fas fa-check"></i> Múltiplas opções de pagamento</li>
+                        <li><i class="fas fa-check"></i> App mobile para Android</li>
+                        <li><i class="fas fa-check"></i> Transmissões ao vivo</li>
+                        <li><i class="fas fa-check"></i> Cash out disponível</li>
+                    </ul>
+                </div>
+
+                <div class="cta-buttons">
+                    <a href="https://bantubet.co.ao/affiliates/?btag=CR7_l358996" target="_blank" class="modal-cta primary">
+                        <i class="fas fa-user-plus"></i> Cadastrar Agora
+                    </a>
+                    <a href="https://bantubet.co.ao/affiliates/?btag=CR7_l358996" target="_blank" class="modal-cta secondary">
+                        <i class="fas fa-sign-in-alt"></i> Já tenho conta
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('aboutModal')">&times;</span>
+            <h2><i class="fas fa-info-circle"></i> <span data-i18n="aboutUs">Sobre Nós</span></h2>
+            
+            <div class="about-section">
+                <p data-i18n="aboutDesc">PrognósticosPro é uma plataforma inovadora de prognósticos desportivos que utiliza inteligência artificial para fornecer análises precisas baseadas em dados REAIS do calendário 2025. Nossa missão é ajudar apostadores a tomar decisões mais informadas.</p>
+                
+                <h3><i class="fas fa-users"></i> <span data-i18n="ourTeam">Nossa Equipa</span></h3>
+                <p data-i18n="teamDesc">Desenvolvido por António & Gmm_Company, especialistas em tecnologia e análise desportiva.</p>
+
+                <div class="contact-section">
+                    <h3><i class="fas fa-phone"></i> <span data-i18n="contact">Contacto</span></h3>
+                    <a href="https://wa.me/244932664669" target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> <span data-i18n="whatsappContact">Entrar em contacto via WhatsApp</span>
+                    </a>
+                    <p style="margin-top: 1rem; text-align: center;">+244 932 664 669</p>
+                </div>
+
+                <div class="advantages-section" style="margin-top: 2rem;">
+                    <h3><i class="fas fa-check-circle"></i> <span data-i18n="advantages">Vantagens do PrognósticosPro</span></h3>
+                    <ul class="advantages-list">
+                        <li><i class="fas fa-calendar-check"></i> <span data-i18n="adv1">Dados REAIS do calendário 2025</span></li>
+                        <li><i class="fas fa-globe"></i> <span data-i18n="adv2">Cobertura de múltiplos desportos e ligas</span></li>
+                        <li><i class="fas fa-chart-line"></i> <span data-i18n="adv3">Prognósticos baseados em jogos reais</span></li>
+                        <li><i class="fas fa-mobile-alt"></i> <span data-i18n="adv4">Interface intuitiva e responsiva</span></li>
+                        <li><i class="fas fa-sync"></i> <span data-i18n="adv5">Actualizações diárias automáticas</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-i18n="siteTitle">PrognósticosPro</h3>
+                    <p data-i18n="footerDesc">Análises precisas de desportos com dados REAIS de 2025 para suas apostas esportivas.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="quickLinks">Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#hoje" data-i18n="todayPredictions">Prognósticos de Hoje</a></li>
+                        <li><a href="#principais-ligas" data-i18n="mainLeaguesTitle">Principais Ligas</a></li>
+                        <li><a href="#" onclick="showAboutSection()" data-i18n="about">Sobre</a></li>
+                        <li><a href="#" onclick="showBettingHouses()" data-i18n="bettingHouses">Casas de Apostas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="officialPartner">Parceiro Oficial</h3>
+                    <a href="https://bantubet.co.ao/affiliates/?btag=CR7_l358996" target="_blank" class="footer-partner">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'%3E%3Crect fill='%23FF6B00' width='200' height='60' rx='5'/%3E%3Ctext x='100' y='35' font-family='Arial, sans-serif' font-size='20' font-weight='bold' fill='white' text-anchor='middle'%3EBANTUBET%3C/text%3E%3C/svg%3E" alt="Bantubet">
+                    </a>
+                    <p class="bonus-text">Bônus de 50.000 Kz</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footerCopyright">&copy; 2025 PrognósticosPro. Todos os direitos reservados. | Aposte com responsabilidade. +18</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="floating-cta">
+        <a href="https://bantubet.co.ao/affiliates/?btag=CR7_l358996" target="_blank">
+            <i class="fas fa-gift"></i> <span>Bônus 50.000 Kz</span>
+        </a>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
